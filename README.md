@@ -109,7 +109,8 @@ Schedule the daily backup with Windows Task Scheduler or cron.
 - Rule-based detection: fixed thresholds, no machine learning; expect tuning.
 - Rate-limit counters are in memory and reset on restart.
 - The drill's restore time is measured on a tiny synthetic database.
-- Not built yet: the deliberately weak baseline build (§8.5), the security-score method (§7.3 of the WBS),
-  PostgreSQL support.
+- The deliberately weak baseline build (§8.5) lives in the `SafeHealth-baseline` repo; the
+  security-score method (§7.3) is in `docs/SECURITY_SCORE.md`.
+- Not built yet: PostgreSQL support.
 
 All testing must target only your own lab instance, with your guide's approval.
