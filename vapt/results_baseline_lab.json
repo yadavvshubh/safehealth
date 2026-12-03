@@ -1,7 +1,7 @@
 {
   "label": "baseline_lab",
-  "target": "http://192.168.56.1:5444",
-  "when": "2026-11-17 17:52:32",
+  "target": "http://127.0.0.1:5444",
+  "when": "2026-11-30 12:14:34",
   "results": [
     {
       "id": "F01",
@@ -15,7 +15,7 @@
       "area": "SQL injection",
       "title": "UNION injection in patient search leaks password hashes",
       "status": "VULNERABLE",
-      "evidence": "6 staff accounts with hashes shown, e.g. sharma -> 4c114e9035a19842..."
+      "evidence": "6 staff accounts with hashes shown, e.g. sharma -> 5bbfdf3381551371..."
     },
     {
       "id": "F03",
