@@ -1,2 +1,8 @@
 # Shell scripts run on the Kali VM: keep LF even in a Windows checkout, or sh fails on "\r".
 *.sh text eol=lf
+
+# Binary deliverables: never apply line-ending conversion, or a clone corrupts them.
+*.pdf  binary
+*.docx binary
+*.pptx binary
+*.png  binary
