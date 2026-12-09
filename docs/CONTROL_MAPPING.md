@@ -1,7 +1,7 @@
 # Control mapping: requirement → code → test
 
-Draft for WBS 7.4. The NIST CSF 2.0 function is given for each control; add the HIPAA Security Rule
-and DPDP references from your literature review before submission.
+Control mapping for WBS 7.4. The NIST CSF 2.0 function is given for each control; the HIPAA Security
+Rule and DPDP mappings are in the literature review (report Section 14).
 
 | ID | Requirement | Implementation | Verified by | NIST CSF 2.0 |
 |---|---|---|---|---|
