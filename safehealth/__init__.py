@@ -33,6 +33,9 @@ def create_app(instance_dir=None, **overrides):
         Path(app.config[key]).mkdir(parents=True, exist_ok=True)
     app.extensions["field_cipher"] = FieldCipher(
         load_or_create_key(Path(app.config["KEY_DIR"]) / "field.key", "SAFEHEALTH_FIELD_KEY"))
+    # SR9: secret that keys the audit-log HMAC chain, kept outside the DB like the field key.
+    app.extensions["audit_key"] = load_or_create_key(
+        Path(app.config["KEY_DIR"]) / "audit.key", "SAFEHEALTH_AUDIT_KEY")
 
     app.teardown_appcontext(db.close_db)
     app.before_request(sessions.load)

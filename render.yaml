@@ -20,3 +20,12 @@ services:
         value: "SafeHealthDemo2026"
       - key: PYTHON_VERSION
         value: "3.12.7"
+      # Field-encryption and audit-HMAC keys. On the free tier the disk is ephemeral and the app
+      # reseeds each boot, so a fresh per-boot key is fine (data and chain are created and verified
+      # within the same run). For a DURABLE deployment (persistent disk or paid plan), set these to
+      # stable secrets in the dashboard (sync:false) so data stays decryptable and the audit chain
+      # stays verifiable across restarts.
+      - key: SAFEHEALTH_FIELD_KEY
+        sync: false
+      - key: SAFEHEALTH_AUDIT_KEY
+        sync: false

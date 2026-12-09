@@ -1,9 +1,13 @@
 """SR9: tamper-evident audit log.
 
-Each entry stores the SHA-256 of (previous entry's hash + its own fields). Changing, removing or
-re-ordering any entry breaks every hash after it, which verify_chain() reports.
+Each entry stores the HMAC-SHA256 of (previous entry's hash + its own fields), keyed with a secret
+kept outside the database (the audit key, like the field key). An attacker who can write to the DB
+file still cannot recompute a valid chain without that secret, so a forged history is detectable, not
+just an accidental edit. Changing, removing or re-ordering any entry breaks every hash after it,
+which verify_chain() reports.
 """
 import hashlib
+import hmac
 import json
 import sqlite3
 import threading
@@ -20,7 +24,7 @@ _lock = threading.RLock()
 
 def _digest(prev_hash, record):
     payload = json.dumps([prev_hash] + [record[f] for f in FIELDS], separators=(",", ":"))
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return hmac.new(current_app.extensions["audit_key"], payload.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def log(action, result="success", patient_id=None, detail=None, system=False, username=None):

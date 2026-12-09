@@ -13,7 +13,7 @@ Rule and DPDP mappings are in the literature review (report Section 14).
 | SR6 | Parameterised queries only | every `db.execute(..., params)` | `test_sql_injection_in_login_*`, `test_sql_injection_in_search_*` | Protect |
 | SR7 | Input validation, output encoding | `validators.py`; Jinja2 auto-escape; CSP | `test_xss_payload_is_encoded` | Protect |
 | SR8 | Secure sessions | `sessions.py` | `test_logout_invalidates_*`, `test_idle_and_absolute_*`, `test_cookie_flags`, `test_csrf_token_required` | Protect |
-| SR9 | Tamper-evident audit log | `audit.py`; triggers in `db.py` | `test_every_sensitive_action_is_logged`, `test_hash_chain_*`, `test_deleting_an_entry_*` | Detect |
+| SR9 | Tamper-evident audit log (HMAC-keyed chain, key outside the DB) | `audit.py`; triggers in `db.py` | `test_every_sensitive_action_is_logged`, `test_hash_chain_*`, `test_deleting_an_entry_*` | Detect |
 | SR10 | Detection rules and alerts | `detection.py` | `test_rule1_*` … `test_rule5_*`, `test_dashboard_*` | Detect / Respond |
 | SR11 | Encrypted backups, offline copy, tested restore | `backup.py`, `fim.py` | `tests/test_backup.py` (6 tests) | Recover |
 | SR12 | HTTPS, security headers | `tls.py`, `run.py`, `_security_headers` | `test_security_headers`, `test_cookie_flags` | Protect |

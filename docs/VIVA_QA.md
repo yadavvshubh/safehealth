@@ -183,9 +183,18 @@ opening many records fast), `privilege_violation` (hitting routes above their ro
 with evidence. Code in `detection.py`.
 
 **Q28. What makes the audit log "tamper-evident"?**
-Each entry stores a hash of the previous entry, forming a chain. Editing or deleting any entry breaks
-the chain, and `python manage.py verify-audit` detects it. `test_hash_chain_verifies_and_detects_tampering`
-proves this.
+Each entry stores an HMAC-SHA256 of the previous entry's hash plus its own fields, keyed with a secret
+kept outside the database (the audit key, alongside the field key). Editing, deleting or re-ordering any
+entry breaks every hash after it, and `python manage.py verify-audit` (or the dashboard button) detects
+it. `test_hash_chain_verifies_and_detects_tampering` proves this.
+
+**Q28b. Why HMAC and not a plain SHA-256 chain?**
+A plain hash chain only detects naive or accidental edits: an attacker who can write to the database
+file could alter an entry and recompute every later hash to produce a valid-looking chain. Keying the
+chain with HMAC means forging history needs the secret, which lives outside the DB — so a stolen or
+ransomware-encrypted database cannot be silently rewritten. The remaining honest limitation is that the
+key sits on the same host; a full production answer adds offline anchoring of the head hash and an
+append-only store.
 
 **Q29. On the baseline, attacks raised no alerts — why does that matter?**
 Prevention can fail; without detection you never know you were attacked and cannot respond. That is why
