@@ -1,6 +1,6 @@
 # Incident playbook and restore runbook
 
-Drafts for WBS 7.2. Fill in names, phone numbers and your measured drill timings.
+Incident playbook and restore runbook for WBS 7.2. Before a real deployment, fill in the clinic's own contact names, phone numbers and measured drill timings.
 
 ## Incident playbook
 
@@ -11,7 +11,7 @@ Drafts for WBS 7.2. Fill in names, phone numbers and your measured drill timings
 | 3. Investigate | **Audit log** → filter by user, IP or patient ID. Run `python manage.py verify-audit`. Copy `instance/safehealth.db` to separate media as evidence before changing anything. | Security officer |
 | 4. Eradicate | Reset the user's password and MFA. Patch the weakness. Rotate keys if the key folder may have been read. | Admin + developer |
 | 5. Recover | Follow the restore runbook below. | Admin |
-| 6. Notify | If personal data was exposed: Data Protection Board and affected patients (DPDP Rules — detailed report within 72 hours) and CERT-In (2022 directions — 6 hours). *Deadlines as cited in the project proposal §2.4; verify against the original texts.* | Clinic owner |
+| 6. Notify | If personal data was exposed: the Data Protection Board and affected patients (DPDP Rules 2025, Rule 7 — initial notice without delay, detailed report within 72 hours of becoming aware) and CERT-In (2022 directions — within 6 hours of noticing the incident). | Clinic owner |
 | 7. Learn | Add the finding to the vulnerability register; tune the detection thresholds; add a regression test. | Both |
 
 ### What each alert means
